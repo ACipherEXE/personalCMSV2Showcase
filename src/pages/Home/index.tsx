@@ -29,8 +29,8 @@ export function Home() {
 
   const getSpecificContentEntry = async (
     entryId: string,
-  ): Promise<contentInterface | null> => {
-    return fetch(`${MIDDLE_API}/entry/${entryId}`, {
+  ): Promise<contentFieldsInterface | null> => {
+    return fetch(`${MIDDLE_API}/entry/${entryId}/en-US`, {
       method: "GET",
     })
       .then((response) => response.json())
@@ -38,9 +38,9 @@ export function Home() {
         return result;
       });
   };
-  const [entryGit, setEntryGit] = useState<contentInterface | null>(null);
-  const [entryYt, setEntryYt] = useState<contentInterface | null>(null);
-  const [entryGt, setEntryGt] = useState<contentInterface | null>(null);
+  const [entryGit, setEntryGit] = useState<contentFieldsInterface | null>(null);
+  const [entryYt, setEntryYt] = useState<contentFieldsInterface | null>(null);
+  const [entryGt, setEntryGt] = useState<contentFieldsInterface | null>(null);
   useEffect(() => {
     const fetchSpecificContent = async () => {
       const git =
@@ -66,19 +66,19 @@ export function Home() {
       <h1>Hello and welcome to my website</h1>
       <section>
         <Resource
-          title={entryGit?.fields["title"].en_US?.toString()}
-          description={entryGit?.fields["description"].en_US?.toString()}
-          href={entryGit?.fields["herf"].en_US?.toString()}
+          title={entryGit?.title.toString()}
+          description={entryGit?.description.toString()}
+          href={entryGit?.herf.toString()}
         />
         <Resource
-          title={entryGt?.fields["title"].en_US?.toString()}
-          description={entryGt?.fields["description"].en_US?.toString()}
-          href={entryGt?.fields["herf"].en_US?.toString()}
+          title={entryGt?.title.toString()}
+          description={entryGt?.description.toString()}
+          href={entryGt?.herf.toString()}
         />
         <Resource
-          title={entryYt?.fields["title"].en_US?.toString()}
-          description={entryYt?.fields["description"].en_US?.toString()}
-          href={entryYt?.fields["herf"].en_US?.toString()}
+          title={entryYt?.title.toString()}
+          description={entryYt?.description.toString()}
+          href={entryYt?.herf.toString()}
         />
       </section>
     </div>
