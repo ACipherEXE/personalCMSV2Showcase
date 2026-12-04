@@ -30,13 +30,18 @@ export function Home() {
   const getSpecificContentEntry = async (
     entryId: string,
   ): Promise<contentFieldsInterface | null> => {
-    return fetch(`${MIDDLE_API}/entry/${entryId}/en-US`, {
-      method: "GET",
-    })
-      .then((response) => response.json())
-      .then((result) => {
-        return result;
-      });
+    try {
+      return fetch(`${MIDDLE_API}/entry/${entryId}/en-US`, {
+        method: "GET",
+      })
+        .then((response) => response.json())
+        .then((result) => {
+          return result;
+        });
+    } catch (error) {
+      console.error("BOOP");
+      return null;
+    }
   };
   const [entryGit, setEntryGit] = useState<contentFieldsInterface | null>(null);
   const [entryYt, setEntryYt] = useState<contentFieldsInterface | null>(null);
