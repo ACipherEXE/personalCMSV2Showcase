@@ -1,6 +1,30 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
+export interface contentFieldsInterface {
+  [fieldName: string]: LocalizedField;
+}
+type LocalizedValue = string | number | boolean;
 
+export interface LocalizedField {
+  [locale: string]: LocalizedValue | undefined;
+}
+const MIDDLE_API = "/api/PersonalCMSV2";
+const getSpecificContentEntry = async (
+  entryId: string,
+): Promise<contentFieldsInterface | null> => {
+  try {
+    return fetch(`${MIDDLE_API}/entry/${entryId}/en-US`, {
+      method: "GET",
+    })
+      .then((response) => response.json())
+      .then((result) => {
+        return result;
+      });
+  } catch (error) {
+    console.error("BOOP");
+    return null;
+  }
+};
 // the translations (the next section moves them into files)
 const resources = {
   en: {
@@ -8,27 +32,21 @@ const resources = {
       welcome: "Welcome to React and react-i18next",
       header: {
         nav: {
-          welcome: "welcome to the joke",
+          welcome: "Welcome",
           about: "About",
         },
       },
     },
     resourceContainer: {
-      gitHub: {
-        title: "samples",
-        description: "This is a sample",
-        href: "google.com",
-      },
-      granTurismo: {
-        title: "sample",
-        description: "This is a sample",
-        href: "google.com",
-      },
-      youTube: {
-        title: "sample",
-        description: "This is a sample",
-        href: "google.com",
-      },
+      gitHub: await getSpecificContentEntry(
+        "01a23d6b-c604-7e71-bdaf-58908a8ee752",
+      ),
+      granTurismo: await getSpecificContentEntry(
+        "01a23d6a-afa4-7a34-a15f-4cdc27b02240",
+      ),
+      youTube: await getSpecificContentEntry(
+        "01a23d6b-c604-7e71-bdaf-58908a8ee752",
+      ),
     },
   },
   fr: {
