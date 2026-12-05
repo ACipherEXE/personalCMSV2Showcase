@@ -1,19 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
-import preactLogo from "../../assets/preact.svg";
 import "./style.css";
-export interface contentInterface {
-  id?: string;
-  modelUuid?: string;
-  modelName: string;
-  name: string;
-  createdAt: string;
-  updatedAt: string;
-  fields: contentFieldsInterface;
-}
-export interface modelOption {
-  entryName: string;
-  uuid: string;
-}
+import { useTranslation } from "react-i18next";
 
 export interface contentFieldsInterface {
   [fieldName: string]: LocalizedField;
@@ -25,6 +12,7 @@ export interface LocalizedField {
 }
 
 export function Home() {
+  const { t } = useTranslation("translation", { keyPrefix: "header.nav" });
   const MIDDLE_API = "/api/PersonalCMSV2";
 
   const getSpecificContentEntry = async (
@@ -69,6 +57,7 @@ export function Home() {
   return (
     <div class="home">
       <h1>Hello and welcome to my website</h1>
+      <h1>{t("welcome", "Welcome to React and react-i18next2")}</h1>
       <section>
         <Resource
           title={entryGit?.title.toString()}
