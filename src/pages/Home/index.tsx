@@ -17,22 +17,24 @@ export function Home() {
   return (
     <div class="home">
       <h1>Hello and welcome to my website</h1>
-      <h1>{t("welcome", "Welcome to React and react-i18next2")}</h1>
       <section>
         <Resource
           title={t("gitHub.title", "My Github")}
-          description={t("gitHub.description", "My Github")}
-          href={t("gitHub.href", "My Github")}
+          description={t("gitHub.description", "A site you can see my works")}
+          href={t("gitHub.href", "https://github.com/ACipherEXE")}
         />
         <Resource
-          title={t("granTurismo.title", "My Github")}
-          description={t("granTurismo.description", "My Github")}
-          href={t("granTurismo.href", "My Github")}
+          title={t("granTurismo.title", "Gran Turismo")}
+          description={t(
+            "granTurismo.description",
+            "A Game involving the many eras of cars and tracks around the world",
+          )}
+          href={t("granTurismo.href", "https://www.gran-turismo.com/")}
         />
         <Resource
-          title={t("youTube.title", "My Github")}
-          description={t("youTube.description", "My Github")}
-          href={t("youTube.href", "My Github")}
+          title={t("youTube.title", "Youtube")}
+          description={t("youTube.description", "A video platform")}
+          href={t("youTube.href", "https://www.youtube.com/")}
         />
       </section>
     </div>
