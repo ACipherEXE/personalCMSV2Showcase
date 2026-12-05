@@ -13,6 +13,23 @@ const resources = {
         },
       },
     },
+    resourceContainer: {
+      gitHub: {
+        title: "samples",
+        description: "This is a sample",
+        href: "google.com",
+      },
+      granTurismo: {
+        title: "sample",
+        description: "This is a sample",
+        href: "google.com",
+      },
+      youTube: {
+        title: "sample",
+        description: "This is a sample",
+        href: "google.com",
+      },
+    },
   },
   fr: {
     translation: {

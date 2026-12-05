@@ -12,7 +12,7 @@ export interface LocalizedField {
 }
 
 export function Home() {
-  const { t } = useTranslation("translation", { keyPrefix: "header.nav" });
+  const { t } = useTranslation("resourceContainer");
   const MIDDLE_API = "/api/PersonalCMSV2";
 
   const getSpecificContentEntry = async (
@@ -60,7 +60,7 @@ export function Home() {
       <h1>{t("welcome", "Welcome to React and react-i18next2")}</h1>
       <section>
         <Resource
-          title={entryGit?.title.toString()}
+          title={t("gitHub.title", "Welcome to React and react-i18next2")}
           description={entryGit?.description.toString()}
           href={entryGit?.herf.toString()}
         />
