@@ -12,29 +12,28 @@ export interface LocalizedField {
 }
 
 export function Home() {
-  const { t } = useTranslation("resourceContainer");
-
+  const { t } = useTranslation("translation", { keyPrefix: "resource" });
   return (
     <div class="home">
       <h1>Hello and welcome to my website</h1>
       <section>
         <Resource
-          title={t("gitHub.title", "My Github")}
-          description={t("gitHub.description", "A site you can see my works")}
-          href={t("gitHub.href", "https://github.com/ACipherEXE")}
+          title={t("github.title", "My GithubX")}
+          description={t("github.description", "A site you can see my worksX")}
+          href={t("github.href", "https://github.com/ACipherEXE")}
         />
         <Resource
-          title={t("granTurismo.title", "Gran Turismo")}
+          title={t("granTurismo.title", "Gran TurismoX")}
           description={t(
             "granTurismo.description",
-            "A Game involving the many eras of cars and tracks around the world",
+            "A Game involving the many eras of cars and tracks around the worldX",
           )}
           href={t("granTurismo.href", "https://www.gran-turismo.com/")}
         />
         <Resource
-          title={t("youTube.title", "Youtube")}
-          description={t("youTube.description", "A video platform")}
-          href={t("youTube.href", "https://www.youtube.com/")}
+          title={t("youtube.title", "YoutubeX")}
+          description={t("youtube.description", "A video platformX")}
+          href={t("youtube.href", "https://www.youtube.com/")}
         />
       </section>
     </div>

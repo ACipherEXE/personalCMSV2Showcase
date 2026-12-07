@@ -1,5 +1,5 @@
 import i18n from "i18next";
-import { initReactI18next } from "react-i18next";
+import { initReactI18next, Translation } from "react-i18next";
 export interface contentFieldsInterface {
   [fieldName: string]: LocalizedField;
 }
@@ -41,30 +41,12 @@ const getSpecificContentEntryImprovement = async (
     return null;
   }
 };
-// the translations (the next section moves them into files)
-const resources = {
-  en: {
-    translation: await getSpecificContentEntry(
-      "01a24eeb-c6e0-7ecf-8e9c-32b223c05f18",
-    ),
-    resourceContainer: {
-      gitHub: await getSpecificContentEntry(
-        "01a23d6b-c604-7e71-bdaf-58908a8ee752",
-      ),
-      granTurismo: await getSpecificContentEntry(
-        "01a23d6a-afa4-7a34-a15f-4cdc27b02240",
-      ),
-      youTube: await getSpecificContentEntry(
-        "01a23d6b-c604-7e71-bdaf-58908a8ee752",
-      ),
-    },
-  },
-  fr: {
-    translation: {
-      welcome: "Bienvenue à React et react-i18next",
-    },
-  },
-};
+var translation = await getSpecificContentEntry(
+  "01a25249-57d4-7d9e-a0a9-aeaf713e8538",
+);
+if (!translation) {
+  throw new Error("Translation entry not found");
+}
 type EntryRef = { id: string; entryName: string };
 
 // "Test Entryssss" -> "testEntryssss", "Siemens-518282" -> "siemens518282"
@@ -105,10 +87,37 @@ async function resolveContainer(container: Record<string, unknown>) {
     ),
   );
 }
+const resourceContainerSample = await resolveContainer(translation);
+// the translations (the next section moves them into files)
+const resources = {
+  en: {
+    translation: resourceContainerSample,
+
+    resourceContainer: {
+      gitHub: await getSpecificContentEntry(
+        "01a23d6b-c604-7e71-bdaf-58908a8ee752",
+      ),
+      granTurismo: await getSpecificContentEntry(
+        "01a23d6a-afa4-7a34-a15f-4cdc27b02240",
+      ),
+      youTube: await getSpecificContentEntry(
+        "01a23d6b-c604-7e71-bdaf-58908a8ee752",
+      ),
+    },
+  },
+  fr: {
+    translation: {
+      welcome: "Bienvenue à React et react-i18next",
+    },
+  },
+};
 
 // containerJson is the object you pasted
-const resourceContainer = await resolveContainer(resources.en.translation);
-console.log("resourceContainer", resourceContainer);
+// const resourceContainer = await resolveContainer(
+//   await getSpecificContentEntry("01a25249-57d4-7d9e-a0a9-aeaf713e8538"),
+// );
+console.log("resources", resources);
+
 i18n
   .use(initReactI18next) // passes i18n down to react-i18next
   .init({
