@@ -25,22 +25,6 @@ const getSpecificContentEntry = async (
     return null;
   }
 };
-const getSpecificContentEntryImprovement = async (
-  entryId: string,
-): Promise<contentFieldsInterface | null> => {
-  try {
-    return fetch(`${MIDDLE_API}/entry/${entryId}/en-US`, {
-      method: "GET",
-    })
-      .then((response) => response.json())
-      .then((result) => {
-        return result;
-      });
-  } catch (error) {
-    console.error("BOOP");
-    return null;
-  }
-};
 var translation = await getSpecificContentEntry(
   "01a25249-57d4-7d9e-a0a9-aeaf713e8538",
 );
@@ -48,8 +32,6 @@ if (!translation) {
   throw new Error("Translation entry not found");
 }
 type EntryRef = { id: string; entryName: string };
-
-// "Test Entryssss" -> "testEntryssss", "Siemens-518282" -> "siemens518282"
 const toCamelCase = (name: string) =>
   name
     .split(/[^a-zA-Z0-9]+/)
@@ -62,6 +44,7 @@ const toCamelCase = (name: string) =>
     .join("");
 
 async function resolveEntries(refs: EntryRef[]) {
+  console.log("refs", refs);
   return Object.fromEntries(
     await Promise.all(
       refs.map(
@@ -112,10 +95,6 @@ const resources = {
   },
 };
 
-// containerJson is the object you pasted
-// const resourceContainer = await resolveContainer(
-//   await getSpecificContentEntry("01a25249-57d4-7d9e-a0a9-aeaf713e8538"),
-// );
 console.log("resources", resources);
 
 i18n
