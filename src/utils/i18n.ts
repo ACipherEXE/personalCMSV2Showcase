@@ -29,11 +29,10 @@ const getSpecificContentEntry = async (
 /**
  * I need to figure out hows this works, I know it can do one deep in id loop up and replacement
  * Ill have to improve that add a new value to handle in the JSON and remove the camelcase function once that is done.
- * 1- Add new value that will be in the refrence structure as the field value
- * 2- remove camelcase logic
- * 3- Make it loop until no refrences are avalible - I think I got it I have to test once more
+ * 1- Add new value that will be in the refrence structure as the field value - done
+ * 2- remove camelcase logic - done
+ * 3- Make it loop until no refrences are avalible - Bug infinite loop needs a force stop after I guess 20 deep.
  * 4- Move all this logic to middleware in a C# form
- *
  */
 var translation = await getSpecificContentEntry(
   "01a25be8-08f9-71d5-9125-7fba6d7455e0",
@@ -41,17 +40,7 @@ var translation = await getSpecificContentEntry(
 if (!translation) {
   throw new Error("Translation entry not found");
 }
-type EntryRef = { id: string; entryName: string };
-const toCamelCase = (name: string) =>
-  name
-    .split(/[^a-zA-Z0-9]+/)
-    .filter(Boolean)
-    .map((word, i) =>
-      i === 0
-        ? word[0].toLowerCase() + word.slice(1)
-        : word[0].toUpperCase() + word.slice(1),
-    )
-    .join("");
+type EntryRef = { id: string; fieldName: string };
 
 interface ResolvedContainer {
   [key: string]: unknown;
@@ -59,22 +48,24 @@ interface ResolvedContainer {
 
 type ResolvedEntries = Record<string, ResolvedContainer>;
 
-async function resolveEntries(refs: EntryRef[]): Promise<ResolvedEntries> {
+async function resolveNestedEntries(
+  refs: EntryRef[],
+): Promise<ResolvedEntries> {
   return Object.fromEntries(
     await Promise.all(
-      refs.map(async ({ id, entryName }) => {
+      refs.map(async ({ id, fieldName }) => {
         const entry = await getSpecificContentEntry(id);
         if (!entry) {
           throw new Error(`Translation entry not found: ${id}`);
         }
-        const resourceIdLookUp = await resolveContainer(entry);
-        return [toCamelCase(entryName), resourceIdLookUp] as const;
+        const resourceIdLookUp = await resolveEntries(entry);
+        return [fieldName, resourceIdLookUp] as const;
       }),
     ),
   );
 }
 
-async function resolveContainer(container: Record<string, unknown>) {
+async function resolveEntries(container: Record<string, unknown>) {
   return Object.fromEntries(
     await Promise.all(
       Object.entries(container).map(
@@ -82,14 +73,14 @@ async function resolveContainer(container: Record<string, unknown>) {
           [
             key,
             Array.isArray(value)
-              ? await resolveEntries(value as EntryRef[])
+              ? await resolveNestedEntries(value as EntryRef[])
               : value,
           ] as const,
       ),
     ),
   );
 }
-const resourceContainerSample = await resolveContainer(translation);
+const resourceContainerSample = await resolveEntries(translation);
 //VIBED IDEA AREA
 // the translations (the next section moves them into files)
 const resources = {
