@@ -25,8 +25,17 @@ const getSpecificContentEntry = async (
     return null;
   }
 };
+//VIBED IDEA AREA
+/**
+ * I need to figure out hows this works, I know it can do one deep in id loop up and replacement
+ * Ill have to improve that add a new value to handle in the JSON and remove the camelcase function once that is done.
+ * 1- Add new value that will be in the refrence tructure as the field value
+ * 2- remove camelcase logic
+ * 3- Make it loop until no refrences are avalible
+ * 4- Move all this logic to middleware in a C# form
+ */
 var translation = await getSpecificContentEntry(
-  "01a25249-57d4-7d9e-a0a9-aeaf713e8538",
+  "01a2529f-d43d-7c4b-92de-31a4897f6cd7",
 );
 if (!translation) {
   throw new Error("Translation entry not found");
@@ -71,6 +80,7 @@ async function resolveContainer(container: Record<string, unknown>) {
   );
 }
 const resourceContainerSample = await resolveContainer(translation);
+//VIBED IDEA AREA
 // the translations (the next section moves them into files)
 const resources = {
   en: {
