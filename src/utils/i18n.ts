@@ -29,13 +29,14 @@ const getSpecificContentEntry = async (
 /**
  * I need to figure out hows this works, I know it can do one deep in id loop up and replacement
  * Ill have to improve that add a new value to handle in the JSON and remove the camelcase function once that is done.
- * 1- Add new value that will be in the refrence tructure as the field value
+ * 1- Add new value that will be in the refrence structure as the field value
  * 2- remove camelcase logic
- * 3- Make it loop until no refrences are avalible
+ * 3- Make it loop until no refrences are avalible - I think I got it I have to test once more
  * 4- Move all this logic to middleware in a C# form
+ *
  */
 var translation = await getSpecificContentEntry(
-  "01a2529f-d43d-7c4b-92de-31a4897f6cd7",
+  "01a25be8-08f9-71d5-9125-7fba6d7455e0",
 );
 if (!translation) {
   throw new Error("Translation entry not found");
@@ -52,14 +53,23 @@ const toCamelCase = (name: string) =>
     )
     .join("");
 
-async function resolveEntries(refs: EntryRef[]) {
-  console.log("refs", refs);
+interface ResolvedContainer {
+  [key: string]: unknown;
+}
+
+type ResolvedEntries = Record<string, ResolvedContainer>;
+
+async function resolveEntries(refs: EntryRef[]): Promise<ResolvedEntries> {
   return Object.fromEntries(
     await Promise.all(
-      refs.map(
-        async ({ id, entryName }) =>
-          [toCamelCase(entryName), await getSpecificContentEntry(id)] as const,
-      ),
+      refs.map(async ({ id, entryName }) => {
+        const entry = await getSpecificContentEntry(id);
+        if (!entry) {
+          throw new Error(`Translation entry not found: ${id}`);
+        }
+        const resourceIdLookUp = await resolveContainer(entry);
+        return [toCamelCase(entryName), resourceIdLookUp] as const;
+      }),
     ),
   );
 }
