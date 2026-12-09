@@ -12,28 +12,31 @@ export interface LocalizedField {
 }
 
 export function Home() {
-  const { t } = useTranslation("translation", { keyPrefix: "resource" });
+  const { t } = useTranslation("translation", { keyPrefix: "generic" });
   return (
     <div class="home">
       <h1>Hello and welcome to my website</h1>
       <section>
         <Resource
-          title={t("github.title", "My GithubX")}
-          description={t("github.description", "A site you can see my worksX")}
-          href={t("github.href", "https://github.com/ACipherEXE")}
+          title={t("generic1.title", "My GithubX")}
+          description={t(
+            "generic1.description",
+            "A site you can see my worksX",
+          )}
+          href={t("generic1.href", "https://github.com/ACipherEXE")}
         />
         <Resource
-          title={t("granTurismo.title", "Gran TurismoX")}
+          title={t("generic2.title", "Gran TurismoX")}
           description={t(
-            "granTurismo.description",
+            "generic2.description",
             "A Game involving the many eras of cars and tracks around the worldX",
           )}
-          href={t("granTurismo.href", "https://www.gran-turismo.com/")}
+          href={t("generic2.href", "https://www.gran-turismo.com/")}
         />
         <Resource
-          title={t("youtube.title", "YoutubeX")}
-          description={t("youtube.description", "A video platformX")}
-          href={t("youtube.href", "https://www.youtube.com/")}
+          title={t("generic3.title", "YoutubeX")}
+          description={t("generic3.description", "A video platformX")}
+          href={t("generic3.href", "https://www.youtube.com/")}
         />
       </section>
     </div>
