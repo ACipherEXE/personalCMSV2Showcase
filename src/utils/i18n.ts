@@ -38,7 +38,7 @@ var translation = await getSpecificContentEntry(
   "01a25be8-08f9-71d5-9125-7fba6d7455e0",
 );
 if (!translation) {
-  throw new Error("Translation entry not found");
+  throw new Error("entry not found");
 }
 type EntryRef = { id: string; fieldName: string };
 
