@@ -56,7 +56,7 @@ async function resolveNestedEntries(
       refs.map(async ({ id, fieldName }) => {
         const entry = await getSpecificContentEntry(id);
         if (!entry) {
-          throw new Error(`Translation entry not found: ${id}`);
+          throw new Error(`Entry not found: ${id}`);
         }
         const resourceIdLookUp = await resolveEntries(entry);
         return [fieldName, resourceIdLookUp] as const;
