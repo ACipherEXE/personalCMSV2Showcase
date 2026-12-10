@@ -85,7 +85,7 @@ const resourceContainerSample = await resolveEntries(translation);
 // the translations (the next section moves them into files)
 const resources = {
   en: {
-    translation: resourceContainerSample,
+    resourceContainerSample,
 
     resourceContainer: {
       gitHub: await getSpecificContentEntry(

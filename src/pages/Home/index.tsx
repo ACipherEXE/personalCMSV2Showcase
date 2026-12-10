@@ -12,7 +12,9 @@ export interface LocalizedField {
 }
 
 export function Home() {
-  const { t } = useTranslation("translation", { keyPrefix: "generic" });
+  const { t } = useTranslation("resourceContainerSample", {
+    keyPrefix: "generic",
+  });
   return (
     <div class="home">
       <h1>Hello and welcome to my website</h1>
