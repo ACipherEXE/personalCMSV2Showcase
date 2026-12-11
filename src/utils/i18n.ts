@@ -34,12 +34,15 @@ const getSpecificContentEntry = async (
  * 3- Make it loop until no refrences are avalible - Bug infinite loop needs a force stop after I guess 20 deep.
  * 4- Move all this logic to middleware in a C# form
  */
-var translation = await getSpecificContentEntry(
-  "01a25be8-08f9-71d5-9125-7fba6d7455e0",
-);
-if (!translation) {
-  throw new Error("entry not found");
+async function test(id: string) {
+  var translation = await getSpecificContentEntry(id);
+  var loopCounter = 0;
+  if (!translation) {
+    throw new Error("entry not found");
+  }
+  return await resolveEntries(translation, loopCounter);
 }
+
 type EntryRef = { id: string; fieldName: string };
 
 interface ResolvedContainer {
@@ -47,9 +50,9 @@ interface ResolvedContainer {
 }
 
 type ResolvedEntries = Record<string, ResolvedContainer>;
-var loopCounter = 0;
 async function resolveNestedEntries(
   refs: EntryRef[],
+  loopCounter: number,
 ): Promise<ResolvedEntries> {
   return Object.fromEntries(
     await Promise.all(
@@ -58,17 +61,19 @@ async function resolveNestedEntries(
         if (!entry) {
           throw new Error(`Entry not found: ${id}`);
         }
-        const resourceIdLookUp = await resolveEntries(entry);
+        const resourceIdLookUp = await resolveEntries(entry, loopCounter);
         return [fieldName, resourceIdLookUp] as const;
       }),
     ),
   );
 }
 
-async function resolveEntries(container: Record<string, unknown>) {
+async function resolveEntries(
+  container: Record<string, unknown>,
+  loopCounter: number,
+) {
   loopCounter++;
   if (loopCounter > 5) {
-    // throw new Error(`Too many looops`);
     // Hard cut off
     return;
   }
@@ -79,14 +84,16 @@ async function resolveEntries(container: Record<string, unknown>) {
           [
             key,
             Array.isArray(value)
-              ? await resolveNestedEntries(value as EntryRef[])
+              ? await resolveNestedEntries(value as EntryRef[], loopCounter)
               : value,
           ] as const,
       ),
     ),
   );
 }
-const resourceContainerSample = await resolveEntries(translation);
+const resourceContainerSample = await test(
+  "01a25be8-08f9-71d5-9125-7fba6d7455e0",
+);
 //VIBED IDEA AREA
 // the translations (the next section moves them into files)
 const resources = {
