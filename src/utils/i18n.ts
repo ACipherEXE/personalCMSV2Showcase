@@ -31,10 +31,10 @@ const getSpecificContentEntry = async (
  * Ill have to improve that add a new value to handle in the JSON and remove the camelcase function once that is done.
  * 1- Add new value that will be in the refrence structure as the field value - done
  * 2- remove camelcase logic - done
- * 3- Make it loop until no refrences are avalible - Bug infinite loop needs a force stop after I guess 20 deep.
- * 4- Move all this logic to middleware in a C# form
+ * 3- Make it loop until no refrences are avalible - Done. Loop limited to 5
+ * 4- Move all this logic to middleware in a C# form - In progress
  */
-async function test(id: string) {
+async function entryLookUp(id: string) {
   var translation = await getSpecificContentEntry(id);
   var loopCounter = 0;
   if (!translation) {
@@ -91,7 +91,7 @@ async function resolveEntries(
     ),
   );
 }
-const resourceContainerSample = await test(
+const resourceContainerSample = await entryLookUp(
   "01a25be8-08f9-71d5-9125-7fba6d7455e0",
 );
 //VIBED IDEA AREA
