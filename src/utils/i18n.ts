@@ -62,6 +62,7 @@ async function resolveNestedEntries(
           if (!entry) {
             throw new Error(`Entry not found: ${id}`);
           }
+          // Just in case throw the entry in the loop to check if there is refrences
           const resourceIdLookUp = await resolveEntries(entry, loopCounter);
           if (!resourceIdLookUp) {
             throw new Error(`resourceIdLookUp failed: ${id}`);
@@ -85,6 +86,7 @@ async function resolveEntries(
     return;
   }
   try {
+    // GO FIND THE entry with its ID
     return Object.fromEntries(
       await Promise.all(
         Object.entries(container).map(
