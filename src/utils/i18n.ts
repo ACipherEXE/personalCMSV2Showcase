@@ -47,7 +47,7 @@ interface ResolvedContainer {
 }
 
 type ResolvedEntries = Record<string, ResolvedContainer>;
-
+var loopCounter = 0;
 async function resolveNestedEntries(
   refs: EntryRef[],
 ): Promise<ResolvedEntries> {
@@ -66,6 +66,12 @@ async function resolveNestedEntries(
 }
 
 async function resolveEntries(container: Record<string, unknown>) {
+  loopCounter++;
+  if (loopCounter > 5) {
+    // throw new Error(`Too many looops`);
+    // Hard cut off
+    return;
+  }
   return Object.fromEntries(
     await Promise.all(
       Object.entries(container).map(
