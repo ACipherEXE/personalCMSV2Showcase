@@ -25,7 +25,6 @@ const getSpecificContentEntry = async (
     return null;
   }
 };
-//VIBED IDEA AREA
 /**
  * I need to figure out hows this works, I know it can do one deep in id loop up and replacement
  * Ill have to improve that add a new value to handle in the JSON and remove the camelcase function once that is done.
@@ -105,7 +104,7 @@ async function resolveEntries(
 const resourceContainerSample = await entryLookUp(
   "01a25be8-08f9-71d5-9125-7fba6d7455e0",
 );
-//VIBED IDEA AREA
+
 // the translations (the next section moves them into files)
 const resources = {
   en: {
