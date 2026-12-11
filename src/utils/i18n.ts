@@ -35,6 +35,7 @@ const getSpecificContentEntry = async (
  */
 async function entryLookUp(id: string) {
   var translation = await getSpecificContentEntry(id);
+  // We must avoid non stop loops this stops it
   var loopCounter = 0;
   if (!translation) {
     throw new Error("entry not found");
