@@ -12,9 +12,7 @@ export interface LocalizedField {
 }
 
 export function Home() {
-  const { t } = useTranslation("resourceContainerSample", {
-    keyPrefix: "generic",
-  });
+  const { t } = useTranslation("generic");
   return (
     <div class="home">
       <h1>Hello and welcome to my website</h1>
@@ -45,7 +43,7 @@ export function Home() {
   );
 }
 
-function Resource(props) {
+function Resource(props: any) {
   return (
     <a href={props.href} target="_blank" class="resource">
       <h2>{props.title}</h2>

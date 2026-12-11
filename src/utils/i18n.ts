@@ -54,18 +54,25 @@ async function resolveNestedEntries(
   refs: EntryRef[],
   loopCounter: number,
 ): Promise<ResolvedEntries> {
-  return Object.fromEntries(
-    await Promise.all(
-      refs.map(async ({ id, fieldName }) => {
-        const entry = await getSpecificContentEntry(id);
-        if (!entry) {
-          throw new Error(`Entry not found: ${id}`);
-        }
-        const resourceIdLookUp = await resolveEntries(entry, loopCounter);
-        return [fieldName, resourceIdLookUp] as const;
-      }),
-    ),
-  );
+  try {
+    return Object.fromEntries(
+      await Promise.all(
+        refs.map(async ({ id, fieldName }) => {
+          const entry = await getSpecificContentEntry(id);
+          if (!entry) {
+            throw new Error(`Entry not found: ${id}`);
+          }
+          const resourceIdLookUp = await resolveEntries(entry, loopCounter);
+          if (!resourceIdLookUp) {
+            throw new Error(`resourceIdLookUp failed: ${id}`);
+          }
+          return [fieldName, resourceIdLookUp] as const;
+        }),
+      ),
+    );
+  } catch (error) {
+    return {};
+  }
 }
 
 async function resolveEntries(
@@ -77,19 +84,23 @@ async function resolveEntries(
     // Hard cut off
     return;
   }
-  return Object.fromEntries(
-    await Promise.all(
-      Object.entries(container).map(
-        async ([key, value]) =>
-          [
-            key,
-            Array.isArray(value)
-              ? await resolveNestedEntries(value as EntryRef[], loopCounter)
-              : value,
-          ] as const,
+  try {
+    return Object.fromEntries(
+      await Promise.all(
+        Object.entries(container).map(
+          async ([key, value]) =>
+            [
+              key,
+              Array.isArray(value)
+                ? await resolveNestedEntries(value as EntryRef[], loopCounter)
+                : value,
+            ] as const,
+        ),
       ),
-    ),
-  );
+    );
+  } catch (error) {
+    return {};
+  }
 }
 const resourceContainerSample = await entryLookUp(
   "01a25be8-08f9-71d5-9125-7fba6d7455e0",
@@ -98,7 +109,7 @@ const resourceContainerSample = await entryLookUp(
 // the translations (the next section moves them into files)
 const resources = {
   en: {
-    resourceContainerSample,
+    ...resourceContainerSample,
 
     resourceContainer: {
       gitHub: await getSpecificContentEntry(
