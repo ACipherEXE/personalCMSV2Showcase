@@ -101,25 +101,21 @@ async function resolveEntries(
     return {};
   }
 }
-const resourceContainerSample = await entryLookUp(
-  "01a25be8-08f9-71d5-9125-7fba6d7455e0",
-);
 
 // the translations (the next section moves them into files)
 const resources = {
   en: {
-    ...resourceContainerSample,
-
+    ...(await entryLookUp("01a25be8-08f9-71d5-9125-7fba6d7455e0")),
     resourceContainer: {
-      gitHub: await getSpecificContentEntry(
+      ...(await getSpecificContentEntry(
         "01a23d6b-c604-7e71-bdaf-58908a8ee752",
-      ),
-      granTurismo: await getSpecificContentEntry(
+      )),
+      ...(await getSpecificContentEntry(
         "01a23d6a-afa4-7a34-a15f-4cdc27b02240",
-      ),
-      youTube: await getSpecificContentEntry(
+      )),
+      ...(await getSpecificContentEntry(
         "01a23d6b-c604-7e71-bdaf-58908a8ee752",
-      ),
+      )),
     },
   },
   fr: {
