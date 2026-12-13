@@ -86,7 +86,7 @@ async function resolveEntries(
     return;
   }
   try {
-    // GO FIND THE entry with its ID
+    // GO FIND THE entry with its IDs
     return Object.fromEntries(
       await Promise.all(
         Object.entries(container).map(
